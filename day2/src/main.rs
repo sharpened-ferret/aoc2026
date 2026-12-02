@@ -35,15 +35,14 @@ fn route_optimiser(input: &str) -> String {
     }
 
     let mut optimised_route: String = String::new();
-    let mut cur_pos = 0;
-    let waypoints = ['r', 'o', 'y', 'g', 'b', 'v'];
+    let mut cur_pos = 5;
+    let priority = ['v', 'b', 'g', 'y', 'o', 'r'];
     for _ in 0..input.len() {
         // Loops over the available instructions
         // sorted by the greatest travel distance from the current position
-        for i in 0..waypoints.len() {
-            let offset: i32 = cur_pos - i as i32;
-            let waypoint_num = offset.rem_euclid(6);
-            let instruction = waypoints[waypoint_num as usize];
+        for i in 0..priority.len() {
+            let waypoint_num = (cur_pos + i) % 6;
+            let instruction = priority[waypoint_num];
             let count = instructions.entry(instruction).or_insert(0);
 
             // Checks there are still instances of the current instruction
